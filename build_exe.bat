@@ -1,11 +1,11 @@
 @echo off
 cd /d "%~dp0"
-pip install --user -r requirements.txt pyinstaller -q
-echo Building TranslationSystem.exe ...
-python -m PyInstaller --noconfirm --clean ^
+set PYTHONPATH=%APPDATA%\Python\Python312\site-packages;%PYTHONPATH%
+echo Building TranslationSystem (onedir — fixes numpy crash)...
+"%APPDATA%\Python\Python312\Scripts\pyinstaller.exe" --noconfirm --clean ^
   --name TranslationSystem ^
   --windowed ^
-  --onefile ^
+  --onedir ^
   --hidden-import=uiautomation ^
   --hidden-import=pyaudiowpatch ^
   --hidden-import=faster_whisper ^
@@ -15,9 +15,11 @@ python -m PyInstaller --noconfirm --clean ^
   --hidden-import=deep_translator ^
   --hidden-import=pynput.keyboard._win32 ^
   --hidden-import=pynput.mouse._win32 ^
-  --collect-all=faster_whisper ^
-  --collect-all=ctranslate2 ^
+  --hidden-import=numpy ^
+  --copy-metadata=numpy ^
+  --copy-metadata=faster_whisper ^
   main.py
-echo.
-echo Done: dist\TranslationSystem.exe
-pause
+if errorlevel 1 exit /b 1
+echo Zipping...
+powershell -NoProfile -Command "Compress-Archive -Path 'dist\TranslationSystem\*' -DestinationPath 'dist\TranslationSystem-windows.zip' -Force"
+echo Done: dist\TranslationSystem-windows.zip

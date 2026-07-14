@@ -18,6 +18,14 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 os.environ.setdefault("CT2_FORCE_CPU_ISA", "GENERIC")
 
+# Frozen builds: import numpy once early to avoid
+# "cannot load module more than once per process"
+if getattr(sys, "frozen", False):
+    try:
+        import numpy  # noqa: F401
+    except Exception:
+        pass
+
 LOG_PATH = (
     Path(sys.executable).resolve().parent / "crash.log"
     if getattr(sys, "frozen", False)

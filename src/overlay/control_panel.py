@@ -8,8 +8,6 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QStyle
 
-from src.services.audio_capture import list_loopback_devices, list_output_devices, find_vbcable
-
 
 class ControlPanel(QWidget):
   hover_toggled = pyqtSignal(bool)
@@ -194,6 +192,7 @@ class ControlPanel(QWidget):
       self.show()
 
   def _populate_loopback(self) -> None:
+    from src.services.audio_capture import list_loopback_devices
     self.cmb_device.blockSignals(True)
     self.cmb_device.clear()
     devices = list_loopback_devices()
@@ -206,6 +205,7 @@ class ControlPanel(QWidget):
     self.cmb_device.blockSignals(False)
 
   def _populate_tts(self) -> None:
+    from src.services.audio_capture import list_output_devices, find_vbcable
     self.cmb_tts.blockSignals(True)
     self.cmb_tts.clear()
     self.cmb_tts.addItem("★ Авто (наушники)", None)
@@ -220,6 +220,7 @@ class ControlPanel(QWidget):
     self.cmb_tts.blockSignals(False)
 
   def _update_vbcable_label(self) -> None:
+    from src.services.audio_capture import find_vbcable
     if find_vbcable():
       self.lbl_vbcable.setText("VB-Cable найден. Discord mic = CABLE Output.")
     else:
