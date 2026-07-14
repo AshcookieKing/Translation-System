@@ -21,12 +21,11 @@
 
 ## Быстрый старт (exe)
 
-1. Скачайте **TranslationSystem-windows.zip** из [Releases](https://github.com/AshcookieKing/Translation-System/releases) (v1.0.1+)
-2. Распакуйте папку целиком — не запускайте только `.exe` без соседних файлов
-3. Запустите `TranslationSystem.exe` внутри распакованной папки
-4. При первом голосовом режиме скачается модель Whisper (~75 МБ) — нужен интернет
+1. Скачайте **TranslationSystem.exe** из [Releases](https://github.com/AshcookieKing/Translation-System/releases) (v1.0.2+)
+2. Запустите
+3. При первом голосовом режиме скачается модель Whisper (~75 МБ) — нужен интернет
 
-> **v1.0.0** (один файл) падает с ошибкой numpy — используйте zip с v1.0.1.
+> Не используйте **v1.0.0** — там падение из‑за numpy. С **v1.0.1** можно zip-папку; с **v1.0.2** снова один `.exe`.
 
 Либо из исходников:
 

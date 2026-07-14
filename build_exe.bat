@@ -1,11 +1,13 @@
 @echo off
 cd /d "%~dp0"
 set PYTHONPATH=%APPDATA%\Python\Python312\site-packages;%PYTHONPATH%
-echo Building TranslationSystem (onedir — fixes numpy crash)...
+echo Building TranslationSystem.exe (onefile)...
 "%APPDATA%\Python\Python312\Scripts\pyinstaller.exe" --noconfirm --clean ^
   --name TranslationSystem ^
   --windowed ^
-  --onedir ^
+  --onefile ^
+  --noupx ^
+  --collect-binaries numpy ^
   --hidden-import=uiautomation ^
   --hidden-import=pyaudiowpatch ^
   --hidden-import=faster_whisper ^
@@ -20,6 +22,5 @@ echo Building TranslationSystem (onedir — fixes numpy crash)...
   --copy-metadata=faster_whisper ^
   main.py
 if errorlevel 1 exit /b 1
-echo Zipping...
-powershell -NoProfile -Command "Compress-Archive -Path 'dist\TranslationSystem\*' -DestinationPath 'dist\TranslationSystem-windows.zip' -Force"
-echo Done: dist\TranslationSystem-windows.zip
+echo Done: dist\TranslationSystem.exe
+dir dist\TranslationSystem.exe
