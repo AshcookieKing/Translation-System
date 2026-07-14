@@ -1,0 +1,15 @@
+{
+  "source_lang": "en",
+  "target_lang": "ru",
+  "typing_source_lang": "ru",
+  "typing_target_lang": "en",
+  "hover_enabled": true,
+  "inplace_enabled": true,
+  "inplace_bind": "<f8>",
+  "realtime_typing": false,
+  "tts_enabled": true,
+  "whisper_model": "tiny",
+  "voice_chunk_seconds": 2.5,
+  "auto_open_voice_chat": true,
+  "discord_client_id": ""
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+# Build artifacts (exe uploaded via GitHub Releases)
+dist/
+build/
+*.spec
+
+# App runtime
+crash.log
+config.json
+discord_token.json
+*.mp3
+*.wav
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+*.log
+Thumbs.db
+Desktop.ini
+
+# Local junk
+delete
+query
+test_*.py
+*.bat.bak
+
+# Large model caches (downloaded on first voice use)
+.cache/
+huggingface/
